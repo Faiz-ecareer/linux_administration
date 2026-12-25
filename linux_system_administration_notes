@@ -1,0 +1,696 @@
+
+# Shell Basics
+
+uname -a              # system information
+echo $0               # current shell
+bash                  # start new bash shell
+exec bash             # Replaces current shell with a new shell
+exit                  # logout of current shell
+
+
+
+# Files and Directories
+
+pwd                   # print working directory
+ls                    # list files
+ls -a                 # list hidden files as well
+ll                    # long list files
+ll -a                 # long list hidden files as well
+ll -R                 # long list subdirectories recursively
+ll -t                 # long list in modification order (new first)
+ll -rt                # longlist in reverse modification order (old first)
+cd </path>            # enter inside a directory
+cd ~                  # enter user's home directory
+cd -                  # enter previous directory you were in
+cd ..                 # enter one parent directory above your current
+
+cp                    # copy files
+cp -r                 # copy directories
+mv                    # move files & directories or rename one file
+rm                    # deletes files
+rm -r                 # deletes directories
+rm -rf                # deletes everything with force
+
+ln                    # create a hard link
+ln -s                 # create a soft link
+
+mkdir                 # create a directory
+mkdir -p              # create nested directories
+touch                 # create a blank file or update the timestamp of any file
+vim                   # editor used to edit the file
+nano                  # another editor
+>                     # Redirects output with overwrite
+>>                    # Redirect output with append
+&>                    # Redirect both output and error with overwrite
+&>>                   # Redirects both output and error message with append
+
+cat                   # read the contents of the file
+head <-n>             # read n number of lines from top
+tail <-n>             # read n number of lines from bottom
+|                     # Pipe pushes the output of the 1st command as input to the 2nd command and so on
+
+grep                  # grabs the required keyword
+find                  # finds files and directories
+locate                # finds faster using database
+which                 # finds executable programs location
+whereis               # finds programs and its documentations as well
+
+
+
+# Archieving and Compressing Files
+
+tar -cf <.tar> <file>       # create archive (uncompressed)
+tar -tf <.tar>              # lists content inside
+tar -xf <.tar>              # extract 
+
+tar -czf <.tar.gz>          # creates archive (compressed - gzip)
+tar -xzf <.tar.gz>          # extract compressed - gzip
+gzip <file>                 # compress a file using- gzip
+gzip -l                     # check uncompressed size without uncompressing it
+gunzip <file.gz>            # uncompress using- gzip
+
+tar -cjf <.tar.bz2>         # creates archive (compressed - bzip2)
+tar -xjf <.tar.bz2>         # extract compressed - bzip2
+bzip2 <file>                # compress a file using- bzip2
+bzip2 -l                    # check uncompressed size without uncompressing it
+bunzip2 <file.bz2>          # uncompress using- bzip2
+
+tar -cJf <.tar.xz>          # creates archive (compressed - xz)
+tar -xJf <.tar.xz>          # extract compressed - xz
+xz <file>                   # compress a file using- xz
+xz -l                       # check uncompressed size without uncompressing it
+unxz <file.xz>              # uncompress using- xz
+
+
+
+# User and Group Management
+
+whoami                      # current user
+w                           # lists all loggedin user
+id                          # user's details- UID, GID, Group, Secondary Groups
+su                          # switch user
+exit                        # Logout user
+passwd                      # change user password
+useradd                     # create user
+userdel                     # removes user
+userdel -r                  # removes user with its home directory
+usermod                     # modify existing user
+groupadd                    # creates secondary group 
+groupdel                    # removes group
+groupmod                    # modify group
+gpasswd -a                  # adds user to secondary group
+gpasswd -d                  # removes user from secondary group
+usermod -g                  # change primary group of user
+usermod -G                  # change secondary group of user to this one
+chage                       # user's password policy modifications
+usermod -L                  # locks user
+usermod -U                  # unlocks user
+usermod -s /sbin/nologin    # Take away shell
+usermod -s /bin/bash        # Give shell
+
+
+
+# File Ownership and Permissions
+
+chown <user:group>          # change ownership of file/directory 
+chown -R                    # change ownership recursively
+chmod <####>                # change permissions
+chmod -R                    # change permissions recursively
+umask                       # to check default permission setting to subtract from 0777
+umask <####>                # Temporarily modify default setting to subtract from 0777
+
+
+
+# Software Packages Management
+
+                        |---- dpkg/apt (Debian) ----|
+
+apt search <keyword>                        # Searches the package database for the exact keyword 
+apt update                                  # Update package information and versions without installing
+apt list --upgradable                       # Check for available updates without installing
+apt upgrade                                 # Upgrade all installed packages
+apt install <package>                       # Install package
+apt remove <package>                        # Delete package
+apt show <package>                          # Shows package details
+apt list --installed                        # List installed packages
+apt list <package>                          # Check package from the list
+
+                        |---- rpm/yum/dnf (Redhat) ----|
+
+dnf search <keyword>                        # Searches the package database for the exact keyword
+dnf check-update                            # Check for available updates without installing	
+dnf update                                  # Update package information and install updates
+dnf install <package>                       # Install package
+dnf remove <package>                        # Delete package
+dnf info <package>                          # Show package details
+dnf list installed                          # List installed package
+dnf list <package>                          # Check package from the list
+
+
+
+# Process Management
+
+echo $$                                     # Current shell's PID
+ps                                          # Shows processes in your current terminal
+ps aux                                      # See all processes running on your system
+top                                         # Live view of the processes ("q" to quit, "k" to kill, "M" to sort by memory, "P" to sort by CPU)
+htop                                        # User-friendly interface with mouse support
+pgrep Name                                  # Finds PID by process name
+
+kill -l                                     # Lists all kill signals
+kill -signal PID                            # Kill by signal number or signal name
+kill PID                                    # Asks a process to terminate                -  Signal- (15) SIGTERM
+kill -9 PID                                 # Forced killing                             -  Signal- (9)  SIGKILL
+killall Name                                # Terminates by Process name
+pkill Pattern                               # For more precise controll, by matching pattern
+
+ctrl + c                                    # Terminates (Interrupts Foreground Process) -  Signal- (2)  SIGINT
+ctrl + z                                    # Suspend (Pauses Foreground Process),       -  Signal- (20) SIGTSTP
+
+ps j                                        # All background jobs in detail
+command &                                   # Run it in background
+jobs                                        # Background Process started current terminal
+fg %job number                              # Bring job to foreground via job number
+bg %job number                              # Take job to background via job number
+
+nice -n number command                      # Starts the process with a specific priority [Highest(-20) to Lowest(19)]
+renice number -p PID                        # Changes the priority of a process
+renice number -u username                   # Changes the priority for all processes owned by username
+
+
+
+# Service and Daemon (systemd units = .service | .device | .mount | .timer | .socket | .slice | .target) 
+
+systemctl daemon-reload                     # Updates Systemd by rescanning all unit files 
+systemctl list-units                        # All active units
+systemctl list-units --type=service         # Active .service units
+systemctl list-units --type=service --all   # All loaded .service units (active or inactive) 
+systemctl list-unit-files --type=service    # All installed unit files for .service units (enabled/disabled) 
+
+systemctl status unit                       # Detailed status info   
+systemctl is-active unit                    # Check if it's running
+systemctl is-enabled unit                   # Check if it starts at boot
+systemctl is-failed unit                    # Check if it crashed or errored
+
+systemctl --failed --type=service           # List all broken .service unit
+systemctl list-dependencies unit            # Display tree of all other units that must start (before or alongside) this unit
+
+systemctl stop unit                         # Stop running unit immediately
+systemctl start unit                        # Start a unit immediately
+systemctl reload unit                       # Reload unit file without stopping activity (PID remains the same)
+systemctl restart unit                      # Restarts unit file (PID changes)
+systemctl reload-or-restart unit            # In case of uncertainty, let the system decide
+
+systemctl enable unit                       # Start at boot
+systemctl enable --now unit                 # Enable and start the unit
+systemctl disable unit                      # Don't start at boot
+systemctl disable --now unit                # Disable and stop the unit
+
+systemctl mask unit                         # Locks the unit
+systemctl unmask unit                       # Unlocks the unit
+
+
+
+# Networking (OSI Model Bottom-Up)
+                                
+                                |---- Layer 2: Data Link ----|
+
+ip link show                                # Physical and Virtual Network interfaces & Mac addresses (TCP/IP Layer 1: Link)
+ip neigh show                               # Shows ARP table mapping local LAN IPs to MAC addresses
+sudo arp-scan --localnet                    # Scans local network to discover all active IPs, MACs & device vendors (Install arp-scan)
+                                
+                                |---- Layer 3: Network ----|
+
+ip addr show / ifconfig                     # Shows IP addresses & full network interface details (TCP/IP Layer 2: Internet)
+ip route show                               # Shows Kernel routing table & Default gateway 
+ping <address>                              # Sends ICMP packets to destination to test reachability & latency
+tracepath <address>                         # Step-by-step route (hops) your data takes across the internet to reach a destination
+
+                                |---- Layer 4: Transport -----|
+
+cat /etc/services                           # File Maps Port to services
+ss -tulnp                                   # All listening TCP and UDP ports & the programs using them (TCP/IP Layer 3: Transport)
+netstat -tulnp                              # Older alternative
+
+                                |---- Layer 7: Application ---|
+
+cat /etc/hostname                           # Kernel Hostname file
+hostname                                    # Shows active kernel hostname
+hostnamectl status                          # Displays all configured hostname types along with system, OS, and hardware metadata
+hostname <name>                             # Sets a new hostname temporarily (defaults after reboot)
+hostnamectl set-hostname <name>             # Sets a new hostname persistently (changes the "/etc/hostname" file)
+
+cat /etc/hosts                              # File Maps IP to Hostnames in local system
+getent hosts <name/IP>                      # Checks /etc/hosts for DNS query, falls back to DNS server if query failed
+
+cat /etc/resolv.conf                        # DNS resolver configuration file that tells your Linux system which DNS servers (nameservers) to query
+host <name/IP>                              # Queries DNS servers directly
+dig <name>                                  # Queries DNS servers directly with full details
+
+curl <address>                              # Data transfer from/to URL, prints on terminal
+wget <address>                              # Downloads files from web to local storage
+
+cat /etc/ssh/sshd_config                    # SSH configuration file (tweak rootlogin, PasswordAuthentication, PubkeyAuthentication)
+systemctl reload sshd                       # Reloads sshd daemon (ssh in Ubuntu)
+ssh <host>                                  # SSH into the same user on host
+ssh <user@host>                             # SSH into a specific user on host
+ssh <user@host> command                     # SSH into the host machine and runs command without accessing remote shell
+ssh-keygen                                  # Generates keys for key-based authentication
+ssh-copy-id <user@host>                     # Sends public key to host machine (one-time login password is required) 
+
+sftp <user@host>                            # Connects to remote machine for transfer, access and manage files
+l<command>                                  # Standard commands to run on remote system using "l" prefix  
+get <file>                                  # Downloads file to local system's current directory
+get -r <dir>                                # Downloads directory to local system's current directory
+put <file>                                  # Uploads local file to remote system's current directory
+put -r <dir>                                # Uploads local directory to remote system's current directory
+
+rsync -n /source /destination               # Dry Runs syncing
+rsync -av /source /destination              # Syncing
+rsync -avz /source /destination             # Syncing with compression
+rsync -avu /source /destination             # Stops overwrite on newer files on the destination by looking at timestamps
+rsync -av --delete /source/ /destination/   # Deletes extra files in the destination 
+rsync -av /localfile user@host:/remotefile  # Syncs local address to remote address
+rsync -av user@host:/remotefile /localfile  # Syncs remote address to local address
+
+
+
+# Network Manager (Multi-Layer)
+
+cd /etc/NetworkManager/system-connections   # Configuration directory of Network Manager
+systemctl reload NetworkManager             # Reloads the entire NetworkManager service daemon and its global settings
+
+nmtui                                       # A GUI based network manager, managed by keyboard
+
+nmcli dev show                              # Displays detailed hardware, driver, IP, gateway, and DNS info for all network interfaces
+nmcli dev status                            # Shows a quick summary table of all NICs, their types, and connection states
+nmcli dev connect <device>                  # Activates a network interface and auto-applies a matching connection profile
+nmcli dev dis <device>                      # Disconnects a network interface and prevents it from auto-reconnecting until manually enabled
+
+nmcli con show                              # Lists all saved connection profiles (both active and inactive)
+nmcli con show --active                     # Lists only the connection profiles currently active on an interface
+nmcli con show <name>                       # Displays every configured property and current runtime value for a specific profile
+nmcli con reload                            # Re-reads manually edited .nmconnection files from disk into NetworkManager memory
+nmcli con up <name>                         # Activates a connection profile (also required to apply changes after 'con mod' or 'con reload')
+nmcli con down <name>                       # Deactivates an active connection profile (note: may auto-reconnect if autoconnect=yes)
+
+sudo nmcli con add \
+  con-name "<name>" \
+  type ethernet \
+  ifname "ens160" \
+  ipv4.method manual \
+  ipv4.addresses "<IP/24>" \
+  ipv4.gateway "<IP>" \
+  ipv4.dns "<IP>" \
+  connection.autoconnect yes                # Adding a connection
+
+nmcli con mod <name>                        # Modifying a connection
+nmcli con del <name>                        # Deleting a connection
+
+
+
+# Firewall
+                                        |----- RHEL/Fedora (firewalld) -----|
+
+systemctl status firewalld                                        # Checks Firewall service status
+systemctl enable --now firewalld                                  # Start Firewall service and enable startup at every boot
+firewall-cmd --state                                              # Checks Firewall is running properly
+firewall-cmd --panic-on                                           # Blocks all network traffic immediately
+firewall-cmd --panic-off                                          # Turns OFF panic mode and restore normal traffic
+
+firewall-cmd --get-zones                                          # Lists all available zones on the system in one line
+firewall-cmd --get-default-zone                                   # See which Zone the network is using for default fallback
+firewall-cmd --set-default-zone=<name>                            # Sets a Zone as default
+firewall-cmd --get-active-zones                                   # Lists all zones currently bound to at least one interface or source IP
+
+firewall-cmd --list-all-zones                                     # See everything of all the Zones (sources, network card, open services, ports)
+firewall-cmd --list-all                                           # See everything in your default Zone
+firewall-cmd --list-all --zone=<name>                             # See everything Zone specific
+
+firewall-cmd --add-source=<ip/sub> --permanent                    # Assigns traffic from a specific IP/subnet to the default zone
+firewall-cmd --remove-source=<ip/sub> --permanent                 # Removes that IP/subnet assignment from the default zone
+
+firewall-cmd --get-services                                       # Lists every services that firewalld recognizes by name (http, https, ssh, dns, or samba)
+firewall-cmd --add-service=<name> --permanent                     # Adds a service permanently to the firewall in default zone
+firewall-cmd --remove-service=<name> --permanent                  # Removes a service permanently from the firewall in default zone
+
+firewall-cmd --add-port=<port/prot> --permanent                   # Opens a custom port with protocol in default zone
+firewall-cmd --remove-port=<port/prot> --permanent                # Closes a custom port with protocol in default zone
+
+firewall-cmd --add-interface=<iface> --permanent                  # Binds a network card (e.g., eth0) to the default zone
+firewall-cmd --remove-interface=<iface> --permanent               # Unbinds that network card from the default zone
+firewall-cmd --change-interface=<iface> --permanent --zone=<name> # Changes the interface Zone
+
+firewall-cmd --list-rich-rules                                    # Lists all active rich rules in the default zone
+firewall-cmd --remove-rich-rule='<rule_string>' --permanent       # Deletes a Rich Rule (copy exact string from --list-rich-rules)
+firewall-cmd --add-rich-rule='rule family="<ipv4|ipv6>" \
+  source address="<ip/sub>" \
+  port port="<port>" protocol="<tcp|udp>" \
+  <accept|reject|drop>' --permanent                               # Adds a Rich Rule
+
+
+firewall-cmd --reload                                             # Must reload after every edit
+firewall-cmd --runtime-to-permanent                               # Saves any temporary rules you added (without --permanent) directly to permanent
+
+                                          |---- Ubuntu/Debian (ufw) ----|
+
+ufw status                                                        # Checks if UFW is active or inactive
+ufw status verbose                                                # Shows detailed status (default policies,logging)
+ufw status numbered                                               # Lists all rules numbered (followes priority)
+ufw enable                                                        # Starts UFW and enables it automatically at every boot
+ufw disable                                                       # Stops UFW and disables startup at boot
+
+ufw default <allow|deny|reject> <incoming|outgoing|routed>        # Sets default fallback policy 
+
+ufw allow from <ip/sub>                                           # Allows all traffic from a specific IP or subnet
+ufw allow from <ip/sub> to any port <port>                        # Allows a specific IP/subnet to access only one specific port
+ufw deny from <ip/sub>                                            # Blocks all traffic from a specific IP or subnet
+ufw delete <rule_number>                                          # Deletes the rule by number
+
+ufw app list                                                      # Lists all available application profiles recognized by name
+ufw app info <name>                                               # Shows which ports/protocols an application profile uses
+ufw allow <name>                                                  # Allows a named application profile or service (Must "ufw allow ssh" on remote before "ufw enable")
+ufw delete allow <name>                                           # Deletes the rule by name
+
+ufw allow <port/prot>                                             # Opens a custom port with protocol (e.g., 8080/tcp)
+ufw deny <port/prot>                                              # Explicitly blocks a custom port with protocol
+ufw delete allow <port/prot>                                      # Deletes the rules by port/protocol
+
+ufw allow in on <iface> to any port <port>                        # Opens a port only on a specific network interface (e.g., eth0)
+ufw delete <rule_number>                                          # Deletes the rule by number
+
+ufw reload                                                        # Reloads UFW (only needed after editing config files manually)
+ufw reset                                                         # Disables UFW and deletes all custom rules back to defaults
+
+
+
+# Linux Security Module (MAC- Mandatory Access Control)
+
+                                            |---- SELinux ----|
+
+system_u:object_r:httpd_sys_content_t:s0                          # SELinux label (user:role:type:level)
+ls -Z                                                             # SELinux label of files
+ls -Zd                                                            # SELinux label of Directory
+ps -eZ                                                            # SELinux label of processes
+semanage port -l                                                  # SELinux label of ports
+
+cat /etc/selinux/config                                           # Default SELinux config file
+selinux=0|1                                                       # During boot (0=OFF, 1=ON), overrides config file
+enforcing=0|1                                                     # During boot (0=Permissive, 1=Enforcing), overrides config file
+getenforce                                                        # Checks SELinux mode
+setenforce 1                                                      # Set mode to Enforcing
+setenforce 0                                                      # Set mode to Permissive
+
+semanage fcontext -l                                              # system-wide rulebook of what label should be on every folder across the system
+chcon -t <label> <file>                                           # Applies type label to a specific file temporarily
+restorecon -Rv <file/dir>                                         # Restore its default context recursively
+semanage fcontext -a -t <label> 'file(/.*)?'                      # Adds permanent folder rules inside SELinux's master rulebook for itself & every file inside it
+semanage fcontext -d "file(/.*)?"                                 # Removes permanent folder rules from master rulebook (don't need to mention -t and type)
+
+semanage boolean -l                                               # List all SELinux ON/OFF switches
+getsebool <boolean_name>                                          # Check if a specific switch is ON or OFF
+setsebool <boolean_name> <on/off>                                 # Turn a switch ON/OFF temporarily
+setsebool -P <boolean_name> <on/off>                              # Turn a switch ON/OFF permanently (-P = survives reboot)
+
+semanage port -l                                                  # SELinux label of ports
+semanage port -a -t <type> -p <tcp/udp> <port>                    # Allow a service to use a custom port (e.g., -t http_port_t -p tcp 8080)
+semanage port -d -t <type> -p <tcp/udp> <port>                    # Remove a custom port rule
+semanage port -m -t <type> -p <tcp/udp> <port>                    # Modify (more efficient than removing & then adding)
+
+/var/log/audit/audit.log                                          # AVC Denial (access vector cache) is logged in this file
+/var/log/messages                                                 # Summary of AVC events logged in this file (UUID is searchable)
+ausearch -m AVC -ts recent                                        # Quick raw check of recent SELinux blocks
+
+dnf install setroubleshoot-server                                 # Install the sealert package (If not installed)
+sealert -l <UUID>                                                 # Opens the plain-English fix for just one specific block using its ID number (UUID from AVC summary report)
+sealert -a /var/log/audit/audit.log                               # Scans entire log file & gives plain-English fixes for every SELinux block it finds. 
+
+                                            |---- AppArmor ----|
+
+/etc/apparmor.d/                                                  # Folder holding all plain-text AppArmor profile files
+apt install apparmor-utils                                        # Installs aa-complain, aa-enforce, aa-disable, aa-logprof
+
+aa-status                                                         # Checks AppArmor status & lists apps in Enforce vs Complain mode
+aa-complain /path/to/program                                      # Sets a specific app to Complain mode (like Permissive)
+aa-enforce /path/to/program                                       # Sets a specific app to Enforce mode (actively blocking)
+aa-disable /path/to/program                                       # Completely disables AppArmor protection for that specific app
+
+apparmor_parser -r /etc/apparmor.d/<profile_file>                 # Reloads one edited profile immediately
+systemctl reload apparmor                                         # Reloads all AppArmor profiles without rebooting
+
+grep "apparmor=\"DENIED\"" /var/log/syslog                        # Checks recent AppArmor blocks in syslog
+dmesg | grep -i apparmor                                          # Checks kernel messages for AppArmor blocks
+aa-logprof                                                        # Interactive log reader: asks (A)llow/(D)eny & auto-updates profiles
+
+
+
+# Disk & Storage Management (Standard Partition, SWAP, LVM, Stratis)
+
+# Standard partition
+
+/etc/fstab                                                        # Configuration file that defines automatic mount during boot
+lsblk                                                             # Lists storage devices and partitions with their sizes, device types
+lsblk -f                                                          # Lists storage devices and partitions with their filesystem, UUID, mount points, label
+df -hT                                                            # Checks disk space usage and filesystem types for currently mounted filesystems
+sudo parted -l                                                    # Inspect partition tables (GPT/MBR) for every connected drive
+sudo parted /dev/name mklabel <gpt/msdos>                         # Creates partition table (GPT/MBR) by wiping existing layout and data on the storage device
+
+Example- MBR                                                      Example- GPT
+--------------                                                    -------------
+sudo parted /dev/name mklabel msdos                               sudo parted /dev/name mklabel gpt
+sudo parted -a opt /dev/name mkpart primary 0% 100%               sudo parted -a opt /dev/name mkpart <name> 0% 100%
+
+                                      |---- Manually ----|
+sudo parted /dev/name                                             sudo parted /dev/name
+mkpart                                                            mkpart
+<primary/extended/logical>                                        <name>
+<xfs/ext4>                                                        <xfs/ext4>
+2048s                                                             2048s
+1000MB                                                            1000MB
+quit                                                              quit
+
+sudo udevadm settle                                               # Waits until udev finishes registering new partition/device changes
+sudo mkfs.xfs /dev/partition                                      # Creates xfs File system in the partition 
+sudo mkfs.ext4 /dev/partition                                     # Creates ext4 File system in the partition
+sudo mount /dev/partition <mount_point>                           # Temporary mount (Must create or have a mount point in /mnt or /media)
+mount | grep '/dev/partition'                                     # To verify
+lsblk                                                             # Check mount point
+
+lsblk -f                                                          # To get the UUID of the partition
+sudo vim /etc/fstab                                               # Put an entry inside config file
+                  
+  <file system>                             <mount point>  <type>   <options>        <dump>  <pass>
+  UUID=4a9e1b2c-8d3f-4e5a-9b1c-7d8e9f0a1b2c  /mnt/backups   xfs    defaults,nofail     0       2
+
+sudo systemctl daemon-reload                                      # Reloads the full-system wide daemon 
+sudo mount -a                                                     # Reads /etc/fstab and mounts every listed filesystem that is not already mounted
+lsblk                                                             # Check mount point
+
+                                        |---- Remove ----|
+sudo umount <mountpoint>                                          # Detaches the filesystem (must not be cd'd into it)
+sudo vim /etc/fstab                                               # Delete or comment out (#) the partition's line
+sudo systemctl daemon-reload                                      # Updates systemd so it stops expecting the mount
+sudo wipefs -a /dev/part                                          # Erases old UUID/filesystem headers so they don't ghost back
+sudo parted /dev/name rm <n>                                      # Immediately deletes partition number n from /dev/name
+sudo udevadm settle                                               # Syncs device nodes
+
+
+# SWAP Management
+
+Example- MBR                                                      Example- GPT
+--------------                                                    -------------
+sudo parted /dev/name mklabel msdos                               sudo parted /dev/name mklabel gpt
+sudo parted -a opt /dev/name mkpart primary linux-swap 0% 100%    sudo parted -a opt /dev/name mkpart swap linux-swap 0% 100%
+                                    
+                                      |---- Manually ----|
+sudo parted /dev/name                                             sudo parted /dev/name
+mkpart                                                            mkpart
+<primary/extended/logical>                                        swap
+linux-swap                                                        linux-swap
+2048s                                                             2048s
+2048MB                                                            2048MB
+quit                                                              quit
+
+sudo udevadm settle                                               # Waits until udev finishes registering new partition/device changes
+sudo mkswap /dev/partition                                        # Writes the swap signature/header onto the partition and generates its UUID
+sudo swapon /dev/partition                                        # Activates the swap partition immediately but temporarily
+sudo swapoff /dev/partition                                       # Deactivates the swap partiotion immediately but temporarily
+swapon --show                                                     # Displays all currently active swap partitions/files along with their sizes and usage.
+
+lsblk -f                                                          # For partition UUID
+sudo vim /etc/fstab                                               # Put an entry inside config file for persistence (Priority exists from down to up)
+
+  <file system>                             <mount point>  <type>   <options>   <dump>  <pass>
+  UUID=4a9e1b2c-8d3f-4e5a-9b1c-7d8e9f0a1b2c     none        swap     defaults     0       0
+
+sudo systemctl daemon-reload                                      # Reloads the full-system wide daemon 
+sudo swapon -a                                                    # To activate swap entries from /etc/fstab
+swapon --show                                                     # Displays all currently active swap partitions
+
+                                      |---- Remove ----|
+sudo swapoff /dev/name                                            # Turns off active swap space
+sudo vim /etc/fstab                                               # Delete or comment out (#) the swap line
+sudo systemctl daemon-reload                                      # Updates systemd
+sudo wipefs -a /dev/part                                          # Clears the swap header/UUID
+sudo parted /dev/name rm <n>                                      # Deletes partition n from /dev/name
+sudo udevadm settle                                               # Syncs device nodes
+
+
+# Storage Stack (LVM- Logical Volume Manager)
+
+sudo apt update && sudo apt install -y lvm2                       # Install the package for LVM management
+
+sudo parted /dev/name mklabel <msdos/gpt>                         # Creates partition table (GPT/MBR) on the disk
+sudo parted /dev/name mkpart primary 1MiB 769MiB                  # Creates 1st partition (768 MiB)
+sudo parted /dev/name mkpart primary 770MiB 1026MiB               # Creates 2nd partition (256 MiB)
+sudo parted /dev/name set 1 lvm on                                # Tags partition 1 with the LVM type flag
+sudo parted /dev/name set 2 lvm on                                # Tags partition 2 with the LVM type flag
+sudo udevadm settle                                               # Waits until udev finishes registering new partition nodes
+
+sudo pvcreate /dev/name1 /dev/name2                               # Initializes partitions as LVM Physical Volumes (PVs)
+sudo pvdisplay / pvs                                              # Check PV (Physical Volume)
+sudo vgcreate <vgname> /dev/name1 /dev/name2                      # Pools PVs together into a single Volume Group (VG)
+sudo vgdisplay / vgs                                              # Check VG (Volume Group)
+sudo lvcreate -n <lvname> -L <size> <vgname>                      # Carves out a Logical Volume (LV) of <size> from the VG
+sudo lvdisplay / lvs                                              # Check LV (Logical Volume)
+
+sudo mkfs -t <xfs/ext4> /dev/vgname/lvname                        # Formats the Logical Volume with XFS or ext4
+sudo mkdir -p <mountpoint>                                        # Creates the target mount point directory
+sudo mount /dev/vgname/lvname <mountpoint>                        # Temporarily mounts the LV
+
+sudo vim /etc/fstab                                               # Opens fstab to add persistent boot mount entry            
+
+  <file system>      <mount point>  <type>    <options>   <dump>  <pass>
+  /dev/vgname/lvname  <mountpoint>  <xfs/ext4> defaults     0       0
+
+sudo systemctl daemon-reload                                      # Reloads systemd to recognize updated fstab
+sudo mount -a                                                     # Tests fstab syntax and mounts all listed entries
+
+                                      |---- Extend ----|
+
+sudo parted /dev/name mkpart primary 1072MiB 1648MiB              # Creates 3rd partition (576 MiB) on the disk
+sudo parted /dev/name set 3 lvm on                                # Tags partition 3 with the LVM type flag
+sudo udevadm settle                                               # Waits until udev finishes registering /dev/name3
+sudo pvcreate /dev/name3                                          # Initializes partition 3 as an LVM Physical Volume (PV)
+sudo vgextend <vgname> /dev/name3                                 # Adds the new PV's space into the existing Volume Group
+sudo lvextend -L +<size> /dev/vgname/lvname                       # Step 1: Grows the LV container only
+sudo xfs_growfs <mountpoint>                                      # Step 2 (If XFS): Expands filesystem using mount point
+sudo resize2fs /dev/vgname/lvname                                 # Step 2 (If ext4): Expands filesystem using device path
+sudo lvextend -r -L +<size> /dev/vgname/lvname                    # Does both LV extend and expand filesystem 
+
+                                      |---- Reduce ----|
+
+# Online (xfs, ext4 — Remove a PV disk from VG)
+sudo pvmove /dev/name1                                            # Migrates all live data off /dev/name1 onto other PVs in the VG
+sudo vgreduce <vgname> /dev/name1                                 # Removes the now-empty /dev/name1 from the Volume Group
+sudo pvremove /dev/name1                                          # Wipes LVM label from /dev/name1 (ready to unplug/delete)
+
+# Offline (ext4 only — Shrink an LV size; XFS cannot be shrunk)
+sudo umount /dev/vgname/lvname                                    # Must unmount first (ext4 cannot shrink while mounted)
+sudo e2fsck -f /dev/vgname/lvname                                 # Force filesystem check (mandatory before shrinking)
+sudo lvreduce -r -L -<size> /dev/vgname/lvname                    # Shrinks filesystem (-r) AND LV safely by -<size>
+sudo mount -a                                                     # Remounts the volume via /etc/fstab
+df -hT /dev/vgname/lvname                                         # Confirms the reduced filesystem size
+
+
+                                      |---- Remove ----|
+sudo umount <mountpoint>                                          # Unmounts the Logical Volume
+sudo vim /etc/fstab                                               # Remove the /dev/vgname/lvname line
+sudo systemctl daemon-reload
+sudo lvremove /dev/vgname/lvname                                  # Deletes the Logical Volume (asks 'y' to confirm)
+sudo vgremove <vgname>                                            # Destroys the Volume Group pool
+sudo pvremove /dev/name1 /dev/name2                               # Wipes LVM metadata labels off the underlying partitions
+sudo parted /dev/name rm 1                                        # Deletes partition 1
+sudo parted /dev/name rm 2                                        # Deletes partition 2
+sudo udevadm settle                                               # Syncs device nodes
+
+
+# Storage Stack (Stratis — RHEL / Fedora)
+
+sudo dnf install -y stratisd stratis-cli                            # Installs Stratis daemon and CLI tool
+sudo systemctl enable --now stratisd                                # Starts stratisd immediately and enables at boot
+
+sudo stratis pool create <poolname> /dev/name                       # Pools raw disk /dev/name into a Stratis pool
+sudo stratis pool add-data <poolname> /dev/name2                    # Expands pool by adding another raw disk (replaces vgextend)
+sudo stratis pool list                                              # Lists pools, total physical size, and used space
+sudo stratis blockdev list <poolname>                               # Lists physical block devices belonging to the pool
+
+sudo stratis filesystem create <poolname> <fsname>                  # Creates an auto-growing XFS filesystem in the pool
+sudo stratis filesystem list                                        # Lists filesystems, sizes, UUIDs, and /dev/stratis/... paths
+
+sudo mkdir -p <mountpoint>                                          # Creates target mount point directory
+sudo mount /dev/stratis/<poolname>/<fsname> <mountpoint>            # Temporarily mounts the Stratis filesystem
+
+lsblk -f /dev/stratis/<poolname>/<fsname>                           # Grab the filesystem UUID (also shown in stratis filesystem list)
+sudo vim /etc/fstab                                                 # Add persistent boot mount entry:
+  
+  UUID=<fs-uuid>   <mountpoint>   xfs   defaults,x-systemd.requires=stratisd.service   0   0
+
+sudo systemctl daemon-reload                                        # Reloads systemd to recognize updated fstab
+sudo mount -a                                                       # Tests fstab syntax and mounts all listed entries
+
+sudo stratis filesystem snapshot <poolname> <fsname> <snapname>     # Creates an independent snapshot of the filesystem
+sudo mount /dev/stratis/<poolname>/<snapname> <snap_mountpoint>     # Mounts snapshot just like a normal filesystem to restore files
+
+                                      |---- Remove ----|
+sudo umount <mountpoint>                                            # Detaches the mounted Stratis filesystem
+sudo vim /etc/fstab                                                 # Remove the Stratis UUID line from fstab
+sudo systemctl daemon-reload                                        # Reloads systemd
+sudo stratis filesystem destroy <poolname> <fsname>                 # Deletes the Stratis filesystem (and any snapshots first)
+sudo stratis pool destroy <poolname>                                # Destroys the storage pool and releases the raw disks
+
+
+
+# System Logs (systemd-journald & rsyslog)
+
+                                      |---- Traditional Log Files (rsyslog) ----|
+
+cat /etc/rsyslog.conf                                               # Default configuration file for rsyslog.
+vim /etc/rsyslog.d/<name>.conf                                      # Change default like log address, Without Updating main config file, survives package update.
+  <facility>.<level>       <address.log> 
+systemctl restart rsyslog                                           # Restart rsyslog service after changes
+logger -p <user>.<level> "Testing"                                  # Sends a synthetic log message "Testing"
+cat <address.log>                                                   # Check
+
+/var/log/messages   or    /var/log/syslog                           # General system & service activity logs (RHEL / Ubuntu)
+/var/log/secure     or    /var/log/auth.log                         # Authentication, sudo, and SSH login logs (RHEL / Ubuntu)
+/var/log/maillog    or    /var/log/mail.log                         # Mail server & postfix activity logs (RHEL / Ubuntu)
+/var/log/cron                                                       # Scheduled cron job execution logs in RHEL, for Ubuntu check /var/log/syslog
+/var/log/audit/audit.log                                            # SELinux AVC denials & security audit events in RHEL, for Ubuntu AppArmor denials in /var/log/syslog (or dmesg)
+/var/log/boot.log                                                   # Service startup status messages from system boot
+/var/log/dmesg                                                      # Kernel & hardware boot ring-buffer messages (also run: dmesg -T)
+
+tail -f /var/log/syslog                                             # Monitors a plain-text log file live in real time (Ctrl+C to exit)
+
+                                      |---- systemd-journald (journalctl) ----|
+
+journalctl                                  # Displays all collected logs from oldest to newest
+journalctl -r                               # Displays logs in reverse order (newest entries at the top)
+journalctl -n 20                            # Shows the last 20 log entries
+journalctl -f                               # Follows new log messages live in real time (like tail -f)
+journalctl -xe                              # Jumps to end (-e) with extra explanatory help text (-x) for errors
+
+journalctl -u <unit>                        # Filters logs for one specific service (e.g., sshd, nginx, firewalld)
+journalctl -u <unit> -f                     # Live-tails logs for one specific service
+journalctl _PID=<pid>                       # Filters logs generated by a specific Process ID
+
+journalctl -p err                           # Shows only error-level logs and above (emerg, alert, crit, err, warning, notice, info, debug)
+journalctl -p warning..err                  # Filters logs within a specific priority range
+
+journalctl --since "1 hour ago"             # Filters logs by relative time (also accepts "today", "yesterday", "10 min ago")
+journalctl --since "2026-12-09 01:00:00" \
+  --until "2026-12-09 02:00:00"             # Filters logs within an exact date/time window
+
+journalctl -b                               # Shows logs from the current boot only
+journalctl -b -1                            # Shows logs from the previous boot (essential for diagnosing crashes/reboots)
+journalctl --list-boots                     # Lists all recorded boot IDs and timestamps
+
+                                      |---- Persistent Journal Storage ----|
+
+sudo mkdir -p /var/log/journal              # Enables persistent journal storage across reboots (by default, stored in RAM /run/log/journal)
+sudo systemd-tmpfiles --create --prefix /var/log/journal   # Applies proper ownership & permissions to the journal directory
+sudo systemctl restart systemd-journald     # Restarts journald so logs are immediately flushed to disk
+journalctl --disk-usage                     # Checks how much disk space journal logs are consuming
+sudo journalctl --vacuum-size=500M          # Shrinks archived journal logs down to 500 MB max
+sudo journalctl --vacuum-time=2weeks        # Deletes archived journal logs older than 2 weeks
+
