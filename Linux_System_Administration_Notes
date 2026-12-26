@@ -59,66 +59,84 @@ whereis               # finds programs and its documentations as well
 
 # Archieving and Compressing Files
 
-tar -cf <.tar> <file>       # create archive (uncompressed)
-tar -tf <.tar>              # lists content inside
-tar -xf <.tar>              # extract 
+tar -cf <.tar> <file>                       # create archive (uncompressed)
+tar -tf <.tar>                              # lists content inside
+tar -xf <.tar>                              # extract
 
-tar -czf <.tar.gz>          # creates archive (compressed - gzip)
-tar -xzf <.tar.gz>          # extract compressed - gzip
-gzip <file>                 # compress a file using- gzip
-gzip -l                     # check uncompressed size without uncompressing it
-gunzip <file.gz>            # uncompress using- gzip
+tar -czf <.tar.gz>                          # creates archive (compressed - gzip)
+tar -xzf <.tar.gz>                          # extract compressed - gzip
+gzip <file>                                 # compress a file using- gzip
+gzip -l                                     # check uncompressed size without uncompressing it
+gunzip <file.gz>                            # uncompress using- gzip
 
-tar -cjf <.tar.bz2>         # creates archive (compressed - bzip2)
-tar -xjf <.tar.bz2>         # extract compressed - bzip2
-bzip2 <file>                # compress a file using- bzip2
-bzip2 -l                    # check uncompressed size without uncompressing it
-bunzip2 <file.bz2>          # uncompress using- bzip2
+tar -cjf <.tar.bz2>                         # creates archive (compressed - bzip2)
+tar -xjf <.tar.bz2>                         # extract compressed - bzip2
+bzip2 <file>                                # compress a file using- bzip2
+bzip2 -l                                    # check uncompressed size without uncompressing it
+bunzip2 <file.bz2>                          # uncompress using- bzip2
 
-tar -cJf <.tar.xz>          # creates archive (compressed - xz)
-tar -xJf <.tar.xz>          # extract compressed - xz
-xz <file>                   # compress a file using- xz
-xz -l                       # check uncompressed size without uncompressing it
-unxz <file.xz>              # uncompress using- xz
+tar -cJf <.tar.xz>                          # creates archive (compressed - xz)
+tar -xJf <.tar.xz>                          # extract compressed - xz
+xz <file>                                   # compress a file using- xz
+xz -l                                       # check uncompressed size without uncompressing it
+unxz <file.xz>                              # uncompress using- xz
 
 
 
 # User and Group Management
 
-whoami                      # current user
-w                           # lists all loggedin user
-id                          # user's details- UID, GID, Group, Secondary Groups
-su                          # switch user
-exit                        # Logout user
-passwd                      # change user password
-useradd                     # create user
-userdel                     # removes user
-userdel -r                  # removes user with its home directory
-usermod                     # modify existing user
-groupadd                    # creates secondary group 
-groupdel                    # removes group
-groupmod                    # modify group
-gpasswd -a                  # adds user to secondary group
-gpasswd -d                  # removes user from secondary group
-usermod -g                  # change primary group of user
-usermod -G                  # change secondary group of user to this one
-chage                       # user's password policy modifications
-usermod -L                  # locks user
-usermod -U                  # unlocks user
-usermod -s /sbin/nologin    # Take away shell
-usermod -s /bin/bash        # Give shell
+whoami                                      # current user
+w                                           # lists all loggedin user
+id                                          # user's details- UID, GID, Group, Secondary Groups
+su                                          # switch user
+exit                                        # Logout user
+passwd                                      # change user password
+useradd                                     # create user
+userdel                                     # removes user
+userdel -r                                  # removes user with its home directory
+usermod                                     # modify existing user
+groupadd                                    # creates secondary group 
+groupdel                                    # removes group
+groupmod                                    # modify group
+gpasswd -a                                  # adds user to secondary group
+gpasswd -d                                  # removes user from secondary group
+usermod -g                                  # change primary group of user
+usermod -G                                  # change secondary group of user to this one
+chage                                       # user's password policy modifications
+usermod -L                                  # locks user
+usermod -U                                  # unlocks user
+usermod -s /sbin/nologin                    # Take away shell
+usermod -s /bin/bash                        # Give shell
 
 
 
 # File Ownership and Permissions
 
-chown <user:group>          # change ownership of file/directory 
-chown -R                    # change ownership recursively
-chmod <####>                # change permissions
-chmod -R                    # change permissions recursively
-umask                       # to check default permission setting to subtract from 0777
-umask <####>                # Temporarily modify default setting to subtract from 0777
+chown <user:group>                          # change ownership of file/directory 
+chown -R                                    # change ownership recursively
+chmod <u,g,o,a> <+,-,=> <r,w,x>             # Symbolic method to change permission
+chmod <###>                                 # Numeral method by adding (4-Read, 2-Write, 1-Execute) for (user,group,others) 
+chmod -R                                    # change permissions recursively
+umask                                       # to check default permission setting to subtract from 0777
+umask <####>                                # Temporarily modify default setting to subtract from 0777
 
+              |---- Special Permissions (SUID, SGID, Sticky Bit) ----|
+
+chmod u+s <file> / chmod 4<###> <file>      # SUID: runs executable with file owner's privileges (shows 's' in owner x)
+chmod g+s <dir> / chmod 2<###> <dir>        # SGID: new files inside dir inherit dir's group (shows 's' in group x)
+chmod +t <dir> / chmod 1<###> <dir>         # Sticky Bit: only file owner, dir owner, or root can delete files (e.g., /tmp; shows 't')
+
+                  |---- POSIX ACLs (Access Control Lists) ----|
+
+sudo <apt/dnf> install -y acl               # Install ACL utilities (Ubuntu / RHEL)
+getfacl <path>                              # View owner, group, standard bits, and extra ACL rules
+setfacl -m u:<user>:<rwx> <path>            # Grant/modify ACL permissions for one specific user
+setfacl -m g:<group>:<rwx> <path>           # Grant/modify ACL permissions for one specific group
+setfacl -m d:u:<user>:<rwx> <dir>           # Default user ACL on directory (inherited by newly created files/dirs)
+setfacl -m d:g:<group>:<rwx> <dir>          # Default group ACL on directory (inherited by newly created files/dirs)
+setfacl -x u:<user> <path>                  # Remove ACL entry for one specific user
+setfacl -x g:<group> <path>                 # Remove ACL entry for one specific group
+setfacl -b <path>                           # Strip all extended ACL entries from file/directory, removes the "+" sign from the path
 
 
 # Software Packages Management
