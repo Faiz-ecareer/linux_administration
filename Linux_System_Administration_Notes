@@ -666,7 +666,12 @@ tail -f /var/log/syslog                                             # Monitors a
 
 /etc/systemd/journald.conf                                          # Configuration file of systemd-journald
 /run/log/journal                                                    # Default address for journald logs (In the RAM)
-/var/log/journal                                                    # Default address for persistent journald logs (on local storage) 
+/var/log/journal                                                    # Default address for persistent journald logs (on local storage)
+
+vim /etc/systemd/journald.conf                                      # For persistence edit main config file, then search for "#Storage=auto"
+  Storage=persistent
+sudo systemctl restart systemd-journald                             # Restarts systemd-journald and Creates /var/log/journal in RHEL,(Ubuntu comes persistent out of the box)
+sudo journalctl --flush                                             # Flushes /run/log/journal logs to /var/log/journal immediately
 
 journalctl                                                          # Displays all collected logs from oldest to newest (press G to jump to end)
 journalctl -r                                                       # Displays logs in reverse order (newest entries at the top)
@@ -693,10 +698,7 @@ journalctl --disk-usage                                             # Checks how
 sudo journalctl --vacuum-size=500M                                  # Shrinks archived journal logs down to 500 MB max
 sudo journalctl --vacuum-time=2weeks                                # Deletes archived journal logs older than 2 weeks
 
-                                      |---- Persistent Journal Storage ----|
 
-vim /etc/systemd/journald.conf                                      # Edit main config file, search for "#Storage=auto"
-  Storage=persistent
-sudo systemctl restart systemd-journald                             # Restarts systemd-journald and Creates /var/log/journal in RHEL,(Ubuntu comes persistent out of the box)
-sudo journalctl --flush                                             # Flushes /run/log/journal logs to /var/log/journal immediately
+
+
 
